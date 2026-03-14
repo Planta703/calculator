@@ -30,8 +30,8 @@
     }
 </script>
 
-<p class="text-center " bind:this={input}>{equation}</p>
-<div class="grid grid-cols-4 gap-2 p-4">
+<p class="text-center text-3xl my-25" bind:this={input}>{equation}</p>
+<div class="grid grid-cols-4 gap-2 p-4 place-items-center">
     <button class="btn" onclick={type}>1</button>
     <button class="btn" onclick={type}>2</button>
     <button class="btn" onclick={type}>3</button>
