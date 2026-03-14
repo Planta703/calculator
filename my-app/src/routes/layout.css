@@ -2,7 +2,3 @@
 @plugin 'daisyui';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
-
-.btn {
-    aspect-ratio: 1;
-}
