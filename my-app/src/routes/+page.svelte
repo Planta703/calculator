@@ -1,32 +1,51 @@
 <script lang="ts">
-let count = $state('')
+    let equation = $state('Enter Equation')
+    let input: HTMLParagraphElement
+    let text = false
 
-function increment(event: MouseEvent) {
-    const buttonText = (event.target as HTMLButtonElement).textContent;
-    count += buttonText
-}
-
-function solve() {
-    count = eval(count)
-}
+    function type(event: MouseEvent) {
+        const buttonText = (event.target as HTMLButtonElement).textContent;
+        
+        if (text == true) {
+            equation += buttonText
+        } else {
+            equation = buttonText 
+        }
+        text = true
+        input.style.color = 'white'
+    }
+    
+    function solve(event: MouseEvent) {
+        if (text == true) {
+            equation = eval(equation)
+        } else {
+            input.style.color = 'red'
+        }
+    }
+    
+    function clear() {
+        input.style.color = 'white'
+        equation = 'Enter Equation'
+        text = false
+    }
 </script>
 
-<p class="text-center">Count: {count}</p>
+<p class="text-center " bind:this={input}>{equation}</p>
 <div class="grid grid-cols-4 gap-2 p-4">
-    <button class="hover:cursor-grab bg-green-500 text-white" onclick={increment}>1</button>
-    <button class="hover:cursor-grab bg-green-500 text-white" onclick={increment}>2</button>
-    <button class="hover:cursor-grab bg-green-500 text-white" onclick={increment}>3</button>
-    <button class="hover:cursor-grab bg-green-500 text-white" onclick={increment}>4</button>
-    <button class="hover:cursor-grab bg-green-500 text-white" onclick={increment}>5</button>
-    <button class="hover:cursor-grab bg-green-500 text-white" onclick={increment}>6</button>
-    <button class="hover:cursor-grab bg-green-500 text-white" onclick={increment}>7</button>
-    <button class="hover:cursor-grab bg-green-500 text-white" onclick={increment}>8</button>
-    <button class="hover:cursor-grab bg-green-500 text-white" onclick={increment}>9</button>
-    <button class="hover:cursor-grab bg-green-500 text-white" onclick={increment}>0</button>
-    <button class="hover:cursor-grab bg-green-500 text-white" onclick={increment}>+</button>
-    <button class="hover:cursor-grab bg-green-500 text-white" onclick={increment}>-</button>
-    <button class="hover:cursor-grab bg-green-500 text-white" onclick={increment}>*</button>
-    <button class="hover:cursor-grab bg-green-500 text-white" onclick={increment}>/</button>
-    <button class="hover:cursor-grab bg-green-500 text-white" onclick={solve}>=</button>
-    <button class="hover:cursor-grab bg-green-500 text-white" onclick={increment}>C</button>
+    <button class="btn" onclick={type}>1</button>
+    <button class="btn" onclick={type}>2</button>
+    <button class="btn" onclick={type}>3</button>
+    <button class="btn" onclick={type}>4</button>
+    <button class="btn" onclick={type}>5</button>
+    <button class="btn" onclick={type}>6</button>
+    <button class="btn" onclick={type}>7</button>
+    <button class="btn" onclick={type}>8</button>
+    <button class="btn" onclick={type}>9</button>
+    <button class="btn" onclick={type}>0</button>
+    <button class="btn" onclick={type}>+</button>
+    <button class="btn" onclick={type}>-</button>
+    <button class="btn" onclick={type}>*</button>
+    <button class="btn" onclick={type}>/</button>
+    <button class="btn" onclick={solve}>=</button>
+    <button class="btn" onclick={clear}>C</button>
 </div>
