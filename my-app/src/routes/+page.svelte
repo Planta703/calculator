@@ -1,11 +1,12 @@
 <script lang="ts">
+    import { evaluate } from "mathjs";
+    
     let equation = $state('Enter Equation')
     let input: HTMLParagraphElement
     let text = false
     
     function type(event: MouseEvent) {
         const buttonText = (event.target as HTMLButtonElement).textContent;
-        
         if (text == true) {
             equation += buttonText
         } else {
@@ -15,10 +16,12 @@
         input.style.color = 'white'
     }
     
-    function solve(event: MouseEvent) {
-        if (text == true) {
-            equation = eval(equation)
-        } else {
+    function solve() {
+        try {
+            equation = evaluate(equation)
+            text = false
+        } catch (error: any) {
+            equation = error
             input.style.color = 'red'
         }
     }
