@@ -2,7 +2,7 @@
     let equation = $state('Enter Equation')
     let input: HTMLParagraphElement
     let text = false
-
+    
     function type(event: MouseEvent) {
         const buttonText = (event.target as HTMLButtonElement).textContent;
         
@@ -31,7 +31,7 @@
 </script>
 
 <p class="text-center text-3xl my-25" bind:this={input}>{equation}</p>
-<div class="grid grid-cols-4 gap-2 p-4 place-items-center">
+<div class="grid grid-cols-3 gap-2 p-4 justify-items-center w-sm mx-auto">
     <button class="btn" onclick={type}>1</button>
     <button class="btn" onclick={type}>2</button>
     <button class="btn" onclick={type}>3</button>
@@ -42,10 +42,14 @@
     <button class="btn" onclick={type}>8</button>
     <button class="btn" onclick={type}>9</button>
     <button class="btn" onclick={type}>0</button>
+</div>
+<div class="grid grid-cols-3 gap-2 p-4 justify-items-center w-sm mx-auto">
     <button class="btn" onclick={type}>+</button>
     <button class="btn" onclick={type}>-</button>
     <button class="btn" onclick={type}>*</button>
     <button class="btn" onclick={type}>/</button>
+</div>
+<div class="grid grid-cols-3 gap-2 p-4 justify-items-center w-sm mx-auto">
     <button class="btn" onclick={solve}>=</button>
     <button class="btn" onclick={clear}>C</button>
 </div>
