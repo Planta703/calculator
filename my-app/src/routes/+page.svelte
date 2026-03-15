@@ -1,16 +1,17 @@
 <script lang="ts">
     import { evaluate } from "mathjs";
+    import { Button } from "$lib/components/ui/button/index.js"
     
     let equation = $state('Enter Equation')
     let input: HTMLParagraphElement
     let text = false
     
     function type(event: MouseEvent) {
-        const buttonText = (event.target as HTMLButtonElement).textContent;
+        const ButtonText = (event.target as HTMLButtonElement).textContent;
         if (text == true) {
-            equation += buttonText
+            equation += ButtonText
         } else {
-            equation = buttonText 
+            equation = ButtonText 
         }
         text = true
         input.style.color = 'white'
@@ -33,26 +34,26 @@
     }
 </script>
 
-<p class="text-center text-3xl my-25" bind:this={input}>{equation}</p>
+<p class="text-center text-3xl my-25 text-white" bind:this={input}>{equation}</p>
 <div class="flex justify-center items-center">
     <div class="inline-grid grid-cols-3 gap-5 p-4 justify-items-center">
-        <button class="btn btn-lg btn-primary" onclick={type}>1</button>
-        <button class="btn btn-lg btn-primary" onclick={type}>2</button>
-        <button class="btn btn-lg btn-primary" onclick={type}>3</button>
-        <button class="btn btn-lg btn-primary" onclick={type}>4</button>
-        <button class="btn btn-lg btn-primary" onclick={type}>5</button>
-        <button class="btn btn-lg btn-primary" onclick={type}>6</button>
-        <button class="btn btn-lg btn-primary" onclick={type}>7</button>
-        <button class="btn btn-lg btn-primary" onclick={type}>8</button>
-        <button class="btn btn-lg btn-primary" onclick={type}>9</button>
-        <button class="btn btn-lg btn-primary" onclick={type}>0</button>
-        <button class="btn btn-lg bg-green-400" onclick={solve}>=</button>
-        <button class="btn btn-lg bg-red-400" onclick={clear}>C</button>
+        <Button class="btn btn-lg btn-primary" onclick={type}>1</Button>
+        <Button class="btn btn-lg btn-primary" onclick={type}>2</Button>
+        <Button class="btn btn-lg btn-primary" onclick={type}>3</Button>
+        <Button class="btn btn-lg btn-primary" onclick={type}>4</Button>
+        <Button class="btn btn-lg btn-primary" onclick={type}>5</Button>
+        <Button class="btn btn-lg btn-primary" onclick={type}>6</Button>
+        <Button class="btn btn-lg btn-primary" onclick={type}>7</Button>
+        <Button class="btn btn-lg btn-primary" onclick={type}>8</Button>
+        <Button class="btn btn-lg btn-primary" onclick={type}>9</Button>
+        <Button class="btn btn-lg btn-primary" onclick={type}>0</Button>
+        <Button class="btn btn-lg bg-green-400" onclick={solve}>=</Button>
+        <Button class="btn btn-lg bg-red-400" onclick={clear}>C</Button>
     </div>
     <div class="inline-grid grid-cols-1 gap-5 p-4 justify-items-center">
-        <button class="btn btn-lg btn-secondary" onclick={type}>+</button>
-        <button class="btn btn-lg btn-secondary" onclick={type}>-</button>
-        <button class="btn btn-lg btn-secondary" onclick={type}>*</button>
-        <button class="btn btn-lg btn-secondary" onclick={type}>/</button>
+        <Button class="btn btn-lg btn-secondary" onclick={type}>+</Button>
+        <Button class="btn btn-lg btn-secondary" onclick={type}>-</Button>
+        <Button class="btn btn-lg btn-secondary" onclick={type}>*</Button>
+        <Button class="btn btn-lg btn-secondary" onclick={type}>/</Button>
     </div>
 </div>
