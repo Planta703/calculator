@@ -1,6 +1,7 @@
 <script lang="ts">
     import { evaluate } from "mathjs";
     import { Button } from "$lib/components/ui/button/index.js"
+    import { Input } from "$lib/components/ui/input/index.js";
     
     let equation = $state('')
     let text = false
