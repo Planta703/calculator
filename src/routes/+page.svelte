@@ -1,10 +1,12 @@
 <script lang="ts">
 	import { evaluate } from 'mathjs';
 	import { Button } from '$lib/components/ui/button/index.js';
+	import { cn } from '@/utils';
 
 	let equation = $state('');
 	let text = false;
 	let answer = $state(false);
+	let iserror = $state(false);
 	const numbers = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
 	const ops = ['+', '-', '*', '/'];
 
@@ -13,9 +15,11 @@
 		if (text == true && (answer == false || !numbers.includes(ButtonText))) {
 			equation += ButtonText;
 			answer = false;
+			iserror = false;
 		} else {
 			equation = ButtonText;
 			answer = false;
+			iserror = false;
 		}
 		text = true;
 	}
@@ -24,7 +28,9 @@
 		try {
 			equation = evaluate(equation);
 			answer = true;
+			iserror = false;
 		} catch (error) {
+			iserror = true;
 			equation = String(error);
 			text = false;
 		}
@@ -33,16 +39,13 @@
 	function clear() {
 		equation = '';
 		text = false;
+		iserror = false;
 	}
 </script>
 
-<div
-	class="mx-auto my-5 block h-auto w-1/2 border-b-0 border-none bg-transparent py-4 text-center text-8xl text-white outline-none"
-	role="textbox"
-	tabindex="-1"
->
+<p class={cn({ 'text-red-500' : iserror }, 'my-10 text-center text-4xl')}>
 	{equation || 'Enter Equation'}
-</div>
+</p>
 <div class="flex justify-center">
 	<div class="grid grid-cols-3 gap-5">
 		{#each numbers as number (number)}
