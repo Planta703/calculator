@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { evaluate } from 'mathjs';
 	import { Button } from '$lib/components/ui/button/index.js';
-	import { Delete } from '@lucide/svelte';
 
 	let equation = $state('');
 	let text = false;
@@ -45,18 +44,14 @@
 	{equation || 'Enter Equation'}
 </div>
 <div class="flex justify-center">
-	<div class="flex flex-col gap-2">
-		<Button class="h-15 w-20" variant="outline"><Delete class="size-10" /></Button>
-		<div class="grid grid-cols-3 gap-5">
-			{#each numbers as number (number)}
-				<Button class="size-20 text-3xl" variant="outline" onclick={type}>{number}</Button>
-			{/each}
-			<Button class="btn size-20 bg-green-400 text-3xl hover:bg-green-500" onclick={solve}>=</Button
-			>
-			<Button class="btn size-20 bg-red-400 text-3xl hover:bg-red-500" onclick={clear}>C</Button>
-		</div>
+	<div class="grid grid-cols-3 gap-5">
+		{#each numbers as number (number)}
+			<Button class="size-20 text-3xl" variant="outline" onclick={type}>{number}</Button>
+		{/each}
+		<Button class="btn size-20 bg-green-400 text-3xl hover:bg-green-500" onclick={solve}>=</Button>
+		<Button class="btn size-20 bg-red-400 text-3xl hover:bg-red-500" onclick={clear}>C</Button>
 	</div>
-	<div class="w-fill ml-5 grid grid-cols-1 gap-5 self-end">
+	<div class="w-fill ml-5 grid grid-cols-1 gap-5">
 		{#each ops as op (op)}
 			<Button class="size-20 w-full text-3xl" variant="secondary" onclick={type}>{op}</Button>
 		{/each}
